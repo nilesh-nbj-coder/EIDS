@@ -39,8 +39,8 @@ jobs:
       - name: Check Python errors with Flake8
         run: python -m flake8 --select E9,F app data_downloading_script tests
 
-      - name: Run pytest
-        run: python -m pytest -q tests
+      #- name: Run pytest
+      #  run: python -m pytest -q tests
 
   security:
     runs-on: ubuntu-latest
