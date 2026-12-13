@@ -4,7 +4,7 @@ from typing import Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 from structlog import get_logger
-from langsmith import traceable
+
 from app.ai_module.document_chat import DocumentChatService
 from app.ai_module.retrieval import IndexService
 from app.utils.custom_logger import LOGGER_NAME
@@ -32,14 +32,12 @@ class ChatState(ChatInput):
 def build_document_chat_graph(chat: DocumentChatService, index: IndexService):
     """Build the retrieval and answering graph for a document conversation."""
 
-    @traceable(run_type="node", name="agent:rewrite_query")
     def rewrite_query(state: ChatState) -> dict:
         """Rewrites query."""
         if state["history"]:
             logger.info("document_chat_rewrite", message="Using chat history to prepare the document search.")
         return {"query": chat.rewrite_query(state["question"], state["history"])}
 
-    @traceable(run_type="node", name="agent:retrieve")
     def retrieve(state: ChatState) -> dict:
         """Searches the active index for passages related to the rewritten question."""
         logger.info("document_chat_search", message="Searching the document index.", top_k=state["top_k"])
@@ -49,14 +47,12 @@ def build_document_chat_graph(chat: DocumentChatService, index: IndexService):
         logger.info("document_chat_search_finished", message="Document search finished.", matching_chunks=len(hits))
         return {"hits": hits}
 
-    @traceable(run_type="node", name="agent:next_step")
     def next_step(state: ChatState) -> Literal["retrieve_original", "answer"]:
         """Chooses whether to answer or retry retrieval with the original question."""
         if not state["hits"] and state["query"] != state["question"]:
             return "retrieve_original"
         return "answer"
 
-    @traceable(run_type="node", name="agent:retrieve_original")
     def retrieve_original(state: ChatState) -> dict:
         """Retries the search with the user's original question."""
         logger.info(
@@ -65,7 +61,6 @@ def build_document_chat_graph(chat: DocumentChatService, index: IndexService):
         )
         return retrieve({**state, "query": state["question"]})
 
-    @traceable(run_type="node", name="agent:answer")
     def answer(state: ChatState) -> dict:
         """Generates an answer from retrieved passages or returns the no-evidence response."""
         message = (

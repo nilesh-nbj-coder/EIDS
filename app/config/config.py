@@ -36,7 +36,6 @@ class Settings:
     groq_fallback_models: tuple[str, ...] = ("openai/gpt-oss-120b", "openai/gpt-oss-20b")
     google_embedding_model: str = "models/gemini-embedding-001"
     huggingface_embedding_model: str = "BAAI/bge-small-en-v1.5"
-    openai_embedding_model: str = "text-embedding-3-small"
     max_upload_mb: int = 15
     max_pages: int = 100
     max_extracted_chars: int = 500_000

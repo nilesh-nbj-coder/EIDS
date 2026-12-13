@@ -15,7 +15,6 @@ from typing import Protocol
 
 
 from fastapi import HTTPException, UploadFile
-from langchain_openai import OpenAIEmbeddings
 from structlog import get_logger
 
 from app.config.config import Settings
@@ -140,10 +139,6 @@ def make_embedder(settings: Settings) -> Embedder:
     """Build the configured embedding provider."""
     if settings.embedding_provider == "huggingface":
         return HuggingFaceEmbeddings(settings.huggingface_embedding_model, settings.huggingface_token)
-    
-    if settings.embedding_provider == "openai":
-        return OpenAIEmbeddings(settings.openai_embedding_model, settings.openai_api_key)
-    
     from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
     return GoogleGenerativeAIEmbeddings(
