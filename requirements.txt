@@ -26,7 +26,8 @@ huggingface-hub
 fastembed>=0.9,<1
 
 # Vector database.
-chromadb>=1.0,<2
+#chromadb>=1.0,<2
+chromadb
 
 # Runtime for the standalone downloader and hosted HTTP integrations.
 streamlit>=1.45,<2
