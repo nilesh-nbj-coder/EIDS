@@ -24,7 +24,7 @@ class Settings:
     output_dir: Path = Path(__file__).resolve().parents[2] / "output"
     llm_provider: str = "groq"
     chat_llm_provider: str | None = None
-    embedding_provider: str = "openai"
+    embedding_provider: str = "huggingface"
     vector_backend: str = "chroma"
     google_api_key: str = ""
     groq_api_key: str = ""
