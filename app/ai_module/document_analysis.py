@@ -171,7 +171,7 @@ class DocumentAnalysisService:
         return summaries, self._combine_summaries(summaries, chain, max_chars=4_000)
 
     def _combine_summaries(self, summaries: list[str], chain, max_chars: int = FINAL_SUMMARY_CHARS) -> str:
-        """Combines summaries."""
+        """Combines summaries."""   
         combined = "\n\n".join(summaries)
         while len(combined) > max_chars:
             groups = [summaries[i:i + 4] for i in range(0, len(summaries), 4)]
